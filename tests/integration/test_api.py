@@ -55,6 +55,18 @@ def client():
     app.dependency_overrides.clear()
 
 
+@pytest.fixture
+def client_zero_limit():
+    # max_audio_mb=0 → max_bytes=0; any non-empty payload triggers 413
+    app.dependency_overrides[get_use_case] = fake_use_case
+    app.dependency_overrides[get_settings] = lambda: Settings(
+        openai_api_key="sk-test", max_audio_mb=0
+    )
+    app.dependency_overrides[get_template_registry] = fake_registry
+    yield AsyncClient(transport=ASGITransport(app=app), base_url="http://test")
+    app.dependency_overrides.clear()
+
+
 # ── Tests ─────────────────────────────────────────────────────────────────────
 
 async def test_health(client):
@@ -102,12 +114,8 @@ async def test_process_audio_unknown_template_returns_400(client):
     assert response.status_code == 400
 
 
-async def test_process_audio_exceeds_size_returns_413(client):
-    def tiny_settings() -> Settings:
-        return Settings(openai_api_key="sk-test", max_audio_mb=0)
-
-    app.dependency_overrides[get_settings] = tiny_settings
-    async with client as c:
+async def test_process_audio_exceeds_size_returns_413(client_zero_limit):
+    async with client_zero_limit as c:
         response = await c.post(
             "/v1/process",
             data={"template_id": "social_record"},
