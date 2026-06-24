@@ -33,3 +33,4 @@ def test_json_schema_required_fields():
     assert "resumo" in required
     assert "demandas_identificadas" in required
     assert "encaminhamentos" in required
+    assert "observacoes" in required
