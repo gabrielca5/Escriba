@@ -35,8 +35,8 @@ def test_processing_result_groups_transcript_and_document():
     assert result.document.data["resumo"] == "fala"
 
 
-def test_ports_are_protocols():
-    # garante que os tipos existem e podem ser importados como Protocol
-    assert TranscriptionPort is not None
-    assert StructuringPort is not None
-    assert Template is not None
+def test_ports_define_expected_protocol_attributes():
+    assert "transcribe" in TranscriptionPort.__protocol_attrs__
+    assert "structure" in StructuringPort.__protocol_attrs__
+    assert "prompt" in Template.__protocol_attrs__
+    assert "json_schema" in Template.__protocol_attrs__

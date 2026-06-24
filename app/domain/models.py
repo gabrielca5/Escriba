@@ -1,24 +1,25 @@
 from dataclasses import dataclass
+from typing import Any
 
 
-@dataclass
+@dataclass(frozen=True)
 class AudioInput:
     content: bytes
     content_type: str
     filename: str
 
 
-@dataclass
+@dataclass(frozen=True)
 class Transcript:
     text: str
 
 
-@dataclass
+@dataclass(frozen=True)
 class StructuredDocument:
-    data: dict
+    data: dict[str, Any]
 
 
-@dataclass
+@dataclass(frozen=True)
 class ProcessingResult:
     transcript: Transcript
     document: StructuredDocument
