@@ -1,3 +1,6 @@
+from typing import Any
+
+
 class SocialRecordTemplate:
     id = "social_record"
     name = "Registro de atendimento (assistência social)"
@@ -13,7 +16,7 @@ class SocialRecordTemplate:
             f"Transcrição:\n{transcript_text}"
         )
 
-    def json_schema(self) -> dict:
+    def json_schema(self) -> dict[str, Any]:
         return {
             "type": "object",
             "additionalProperties": False,
@@ -27,7 +30,7 @@ class SocialRecordTemplate:
                     "type": "array",
                     "items": {"type": "string"},
                 },
-                "observacoes": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+                "observacoes": {"type": ["string", "null"]},
             },
             "required": [
                 "resumo",
